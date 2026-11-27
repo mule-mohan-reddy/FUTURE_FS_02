@@ -64,8 +64,8 @@ function requireApiAuth(req, res, next) {
 app.use("/api/leads", requireApiAuth, require("./routes/leads"));
 
 // Start server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
