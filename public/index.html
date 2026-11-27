@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexus CRM | Lead Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div>
+            <h1>Nexus CRM</h1>
+            <p>Customer Relationship Management Dashboard</p>
+        </div>
+
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard">
+
+            <div class="stat-card total">
+                <span class="stat-icon">👥</span>
+                <h3>Total Leads</h3>
+                <p id="totalLeads">0</p>
+            </div>
+
+            <div class="stat-card new">
+                <span class="stat-icon">✨</span>
+                <h3>New Leads</h3>
+                <p id="newLeads">0</p>
+            </div>
+
+            <div class="stat-card contacted">
+                <span class="stat-icon">📞</span>
+                <h3>Contacted</h3>
+                <p id="contactedLeads">0</p>
+            </div>
+
+            <div class="stat-card converted">
+                <span class="stat-icon">✅</span>
+                <h3>Converted</h3>
+                <p id="convertedLeads">0</p>
+            </div>
+
+        </section>
+
+        <!-- Add New Lead -->
+        <section class="leads-section">
+
+            <h2>Add New Lead</h2>
+
+            <form id="leadForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Customer Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="source"
+                    placeholder="Lead Source"
+                >
+
+                <input
+                    type="text"
+                    id="notes"
+                    placeholder="Notes"
+                >
+
+                <input
+                    type="date"
+                    id="follow_up_date"
+                >
+
+                <button type="submit">+ Add Lead</button>
+
+            </form>
+
+        </section>
+
+        <!-- Customer Leads -->
+        <section class="leads-section">
+
+            <h2>Customer Leads</h2>
+
+            <!-- Search and Filter -->
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by name or email..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="converted">Converted</option>
+                </select>
+
+            </div>
+
+            <!-- Leads Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Source</th>
+                            <th>Notes</th>
+                            <th>Follow-up Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leadsList"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
