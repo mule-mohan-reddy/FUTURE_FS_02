@@ -3,17 +3,29 @@ const express = require("express");
 const router = express.Router();
 const db = require("../config/db");
 
-// 1. Get all leads
+// ==========================================
+// 1. GET ALL LEADS
+// ==========================================
+
 router.get("/", (req, res) => {
-    db.query("SELECT * FROM leads ORDER BY id DESC", (err, results) => {
+    const sql = "SELECT * FROM leads ORDER BY id DESC";
+
+    db.query(sql, (err, results) => {
         if (err) {
-            return res.status(500).json({ error: "Unable to fetch leads" });
+            console.error("FETCH LEADS ERROR:", err);
+            return res.status(500).json({
+                error: "Unable to fetch leads"
+            });
         }
+
         res.json(results);
     });
 });
 
-// 2. Add a new lead
+// ==========================================
+// 2. ADD NEW LEAD
+// ==========================================
+
 router.post("/", (req, res) => {
     const { name, email, source, notes, follow_up_date } = req.body;
 
@@ -24,27 +36,42 @@ router.post("/", (req, res) => {
     }
 
     const sql = `
-        INSERT INTO leads (name, email, source, notes, follow_up_date)
+        INSERT INTO leads
+        (name, email, source, notes, follow_up_date)
         VALUES (?, ?, ?, ?, ?)
     `;
 
-    db.query(
-        sql,
-        [name, email, source || null, notes || null, follow_up_date || null],
-        (err, result) => {
-            if (err) {
-                return res.status(500).json({ error: "Unable to add lead" });
-            }
+    const values = [
+        name,
+        email,
+        source || null,
+        notes || null,
+        follow_up_date || null
+    ];
 
-            res.status(201).json({
-                message: "Lead added successfully",
-                id: result.insertId
+    db.query(sql, values, (err, result) => {
+        if (err) {
+            console.error("ADD LEAD DATABASE ERROR:", err);
+
+            return res.status(500).json({
+                error: "Unable to add lead",
+                details: err.code || err.message
             });
         }
-    );
+
+        console.log("Lead added successfully. ID:", result.insertId);
+
+        res.status(201).json({
+            message: "Lead added successfully",
+            id: result.insertId
+        });
+    });
 });
 
-// 3. Update lead status
+// ==========================================
+// 3. UPDATE LEAD STATUS
+// ==========================================
+
 router.put("/:id", (req, res) => {
     const id = Number(req.params.id);
     const { status } = req.body;
@@ -52,48 +79,73 @@ router.put("/:id", (req, res) => {
     const allowedStatuses = ["new", "contacted", "converted"];
 
     if (!Number.isInteger(id) || id <= 0) {
-        return res.status(400).json({ error: "Invalid lead ID" });
+        return res.status(400).json({
+            error: "Invalid lead ID"
+        });
     }
 
     if (!allowedStatuses.includes(status)) {
-        return res.status(400).json({ error: "Invalid status" });
+        return res.status(400).json({
+            error: "Invalid status"
+        });
     }
 
     const sql = "UPDATE leads SET status = ? WHERE id = ?";
 
     db.query(sql, [status, id], (err, result) => {
         if (err) {
-            return res.status(500).json({ error: "Unable to update lead" });
+            console.error("UPDATE LEAD ERROR:", err);
+
+            return res.status(500).json({
+                error: "Unable to update lead"
+            });
         }
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ error: "Lead not found" });
+            return res.status(404).json({
+                error: "Lead not found"
+            });
         }
 
-        res.json({ message: "Lead status updated successfully" });
+        res.json({
+            message: "Lead status updated successfully"
+        });
     });
 });
 
-// 4. Delete a lead
+// ==========================================
+// 4. DELETE LEAD
+// ==========================================
+
 router.delete("/:id", (req, res) => {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id) || id <= 0) {
-        return res.status(400).json({ error: "Invalid lead ID" });
+        return res.status(400).json({
+            error: "Invalid lead ID"
+        });
     }
 
     const sql = "DELETE FROM leads WHERE id = ?";
 
     db.query(sql, [id], (err, result) => {
         if (err) {
-            return res.status(500).json({ error: "Unable to delete lead" });
+            console.error("DELETE LEAD ERROR:", err);
+
+            return res.status(500).json({
+                error: "Unable to delete lead"
+            });
         }
 
         if (result.affectedRows === 0) {
-            return res.status(404).json({ error: "Lead not found" });
+            return res.status(404).json({
+                error: "Lead not found"
+            });
         }
 
-        res.json({ message: "Lead deleted successfully" });
+        res.json({
+            message: "Lead deleted successfully"
+        });
     });
 });
 
